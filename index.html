@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00834b">
+<meta name="description" content="Gouli Paints Haveri Product Price Catalogue">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gouli Paints">
+<title>GOULI PAINTS – Product Price Catalogue</title>
+<style>
+:root{--green:#00834b;--dark:#006b3d;--bg:#f1f6f3;--ink:#17231d;--muted:#758078;--line:#dce5df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Kannada",sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:24px 18px 22px;border-radius:0 0 24px 24px}
+.brand{font-size:27px;font-weight:800;letter-spacing:.3px}.sub{font-size:12px;letter-spacing:2px;opacity:.85;margin-top:2px}
+h1{font-size:21px;margin:28px 0 18px}.search{width:100%;padding:16px 18px;border:0;border-radius:18px;font-size:17px;outline:none}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}
+.categories{display:flex;gap:10px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}
+.cat{border:1px solid var(--line);background:white;border-radius:30px;padding:11px 18px;white-space:nowrap;font-size:15px}
+.cat.active{background:var(--green);color:white;border-color:var(--green)}
+.summary{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-weight:700}
+.count{color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.photo{height:132px;background:#e8efea;display:flex;align-items:center;justify-content:center;color:#8b9990;font-size:13px}
+.photo img{width:100%;height:100%;object-fit:contain;background:white}
+.info{padding:12px}.name{font-size:16px;font-weight:700;overflow-wrap:anywhere}.packing{font-size:13px;color:var(--muted);margin-top:4px}.price{font-size:20px;font-weight:800;color:var(--green);margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:55px 10px;font-size:16px;grid-column:1/-1}
+.admin{margin:26px 0 0;background:white;border:1px solid var(--line);border-radius:18px;padding:16px}
+.admin h2{margin:0 0 8px;font-size:20px}.hint{font-size:13px;color:var(--muted);line-height:1.6}
+.field{width:100%;padding:13px 14px;border:1px solid #d5ded8;border-radius:12px;font-size:16px;margin:7px 0;background:white}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;background:var(--green);color:white}
+.btn.secondary{background:#e8f2ec;color:var(--dark)}.btn.danger{background:#fff0ef;color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.admin-list{margin-top:14px}.admin-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.admin-row img{width:48px;height:48px;object-fit:contain;background:#f2f5f3;border-radius:8px}
+.admin-row .grow{flex:1;min-width:0}.admin-row small{display:block;color:var(--muted)}
+.hidden{display:none!important}
+footer{text-align:center;color:#8a968e;font-size:12px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:155px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brandTap">GOULI PAINTS</div>
+  <div class="sub">HAVERI · PRODUCT PRICE CATALOGUE</div>
+  <h1>ನಿಮಗೆ ಬೇಕಾದ ವಸ್ತುವನ್ನು ಹುಡುಕಿ</h1>
+  <input id="search" class="search" placeholder="🔎 ಉತ್ಪನ್ನದ ಹೆಸರು ಹುಡುಕಿ..." autocomplete="off">
+</header>
+<main>
+  <nav class="categories" id="categories"></nav>
+  <div class="summary"><span id="listTitle">ಎಲ್ಲಾ ವಸ್ತುಗಳು</span><span class="count" id="count">0 ವಸ್ತುಗಳು</span></div>
+  <section class="grid" id="products"></section>
+
+  <section class="admin hidden" id="admin">
+    <h2>Admin ನಿರ್ವಹಣೆ</h2>
+    <div class="hint">ಇಲ್ಲಿ ಸೇರಿಸಿದ ಸರಕುಗಳು ಈ ಮೊಬೈಲ್‌ನ ಇದೇ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಯುತ್ತವೆ.</div>
+    <form id="productForm">
+      <input class="field" id="pname" placeholder="ವಸ್ತುವಿನ ಹೆಸರು" required>
+      <input class="field" id="packing" placeholder="ಪ್ಯಾಕಿಂಗ್ (ಉದಾ: 1L, 20L, 5KG)" required>
+      <input class="field" id="price" type="number" min="0" step="0.01" placeholder="ಮಾರಾಟದ ಬೆಲೆ (₹)" required>
+      <select class="field" id="category">
+        <option>Paint</option><option>Primer</option><option>Putty</option><option>Waterproofing</option><option>Others</option>
+      </select>
+      <input class="field" id="photo" type="file" accept="image/*">
+      <div class="hint">ಉತ್ಪನ್ನದ ಫೋಟೋ ಐಚ್ಛಿಕ. ಹೊಸ ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ ಈಗಿರುವ ಫೋಟೋ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</div>
+      <div class="actions"><button class="btn" type="submit" id="saveBtn">ಸರಕು ಸೇರಿಸಿ</button><button class="btn secondary hidden" type="button" id="cancelEdit">ರದ್ದುಮಾಡಿ</button></div>
+    </form>
+    <div class="actions">
+      <button class="btn secondary" id="exportBtn" type="button">ಡೇಟಾ Backup ಮಾಡಿ</button>
+      <button class="btn secondary" id="importBtn" type="button">Backup ಮರಳಿ ಹಾಕಿ</button>
+      <input id="backupFile" type="file" accept="application/json" class="hidden">
+    </div>
+    <div class="admin-list" id="adminList"></div>
+    <div class="actions"><button class="btn danger" id="closeAdmin" type="button">Admin ಮುಚ್ಚಿ</button></div>
+  </section>
+</main>
+<footer>GOULI PAINTS · HAVERI</footer>
+<script>
+(function(){
+const KEY='gouli_paints_catalogue_v1';
+const cats=['ಎಲ್ಲಾ','Paint','Primer','Putty','Waterproofing','Others'];
+let items=[], selected='ಎಲ್ಲಾ', editing=null, imageData='';
+const $=id=>document.getElementById(id);
+function load(){try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[];}catch(e){items=[];}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));return true;}catch(e){alert('ಮೊಬೈಲ್ storage ತುಂಬಿದೆ. ಫೋಟೋ ಗಾತ್ರ ಕಡಿಮೆ ಮಾಡಿ ಅಥವಾ Backup ತೆಗೆದುಕೊಳ್ಳಿ.');return false;}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCats(){
+ $('categories').innerHTML=cats.map(c=>`<button class="cat ${selected===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+ $('categories').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render();});
+}
+function render(){
+ renderCats();
+ const q=$('search').value.trim().toLowerCase();
+ const filtered=items.filter(p=>(selected==='ಎಲ್ಲಾ'||p.category===selected)&&(`${p.name} ${p.packing} ${p.category}`.toLowerCase().includes(q)));
+ $('listTitle').textContent=selected==='ಎಲ್ಲಾ'?'ಎಲ್ಲಾ ವಸ್ತುಗಳು':selected;
+ $('count').textContent=filtered.length+' ವಸ್ತುಗಳು';
+ $('products').innerHTML=filtered.length?filtered.map(p=>`<article class="product">
+ <div class="photo">${p.photo?`<img src="${p.photo}" alt="">`:'ಫೋಟೋ ಇಲ್ಲ'}</div>
+ <div class="info"><div class="name">${esc(p.name)}</div><div class="packing">${esc(p.packing)}</div><div class="price">₹${Number(p.price).toLocaleString('en-IN',{maximumFractionDigits:2})}</div></div>
+ </article>`).join(''):'<div class="empty">ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ವಸ್ತು ಸಿಗಲಿಲ್ಲ.</div>';
+ renderAdminList();
+}
+function resetForm(){editing=null;imageData='';$('productForm').reset();$('saveBtn').textContent='ಸರಕು ಸೇರಿಸಿ';$('cancelEdit').classList.add('hidden');}
+function renderAdminList(){
+ if($('admin').classList.contains('hidden'))return;
+ $('adminList').innerHTML=items.length?items.map(p=>`<div class="admin-row">
+ ${p.photo?`<img src="${p.photo}">`:'<div style="width:48px;height:48px;background:#eef2ef;border-radius:8px"></div>'}
+ <div class="grow"><b>${esc(p.name)}</b><small>${esc(p.packing)} · ₹${esc(p.price)} · ${esc(p.category)}</small></div>
+ <button class="btn secondary" data-edit="${p.id}">Edit</button><button class="btn danger" data-del="${p.id}">Delete</button></div>`).join(''):'<p class="hint">ಇನ್ನೂ ಯಾವುದೇ ಸರಕು ಸೇರಿಸಿಲ್ಲ.</p>';
+ $('adminList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const p=items.find(x=>x.id===b.dataset.edit);if(!p)return;editing=p.id;imageData=p.photo||'';$('pname').value=p.name;$('packing').value=p.packing;$('price').value=p.price;$('category').value=p.category;$('saveBtn').textContent='ಬದಲಾವಣೆ ಉಳಿಸಿ';$('cancelEdit').classList.remove('hidden');$('admin').scrollIntoView({behavior:'smooth'});});
+ $('adminList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('ಈ ಸರಕನ್ನು ಅಳಿಸಬೇಕೇ?')){items=items.filter(x=>x.id!==b.dataset.del);save();render();}});
+}
+$('search').addEventListener('input',render);
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('2MB ಒಳಗಿನ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.');e.target.value='';return;}const r=new FileReader();r.onload=()=>{imageData=r.result;};r.readAsDataURL(f);});
+$('productForm').addEventListener('submit',e=>{e.preventDefault();const name=$('pname').value.trim(),packing=$('packing').value.trim(),price=$('price').value,category=$('category').value;if(!name||!packing||price==='')return;let old=items.find(x=>x.id===editing);const p={id:editing||('p'+Date.now()+Math.random().toString(16).slice(2)),name,packing,price:Number(price),category,photo:imageData||(old?old.photo:'')};if(editing)items=items.map(x=>x.id===editing?p:x);else items.unshift(p);if(save()){resetForm();render();alert('ಸರಕು ಉಳಿಸಲಾಗಿದೆ.');}});
+$('cancelEdit').onclick=resetForm;
+let taps=0,tapTimer; $('brandTap').addEventListener('click',()=>{taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1800);if(taps>=5){taps=0;const pin=prompt('Admin PIN ನಮೂದಿಸಿ');if(pin==='2580'){$('admin').classList.remove('hidden');renderAdminList();$('admin').scrollIntoView({behavior:'smooth'});}else if(pin!==null)alert('ತಪ್ಪಾದ PIN');}});
+$('closeAdmin').onclick=()=>{$('admin').classList.add('hidden');resetForm();};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gouli-paints-backup.json';a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();if(confirm('ಈ Backup ಡೇಟಾವನ್ನು ಈಗಿರುವ ಸರಕುಗಳ ಬದಲಿಗೆ ಹಾಕಬೇಕೇ?')){items=data;save();render();alert('Backup ಮರಳಿ ಹಾಕಲಾಗಿದೆ.');}}catch(err){alert('ಸರಿಯಾದ Backup ಫೈಲ್ ಅಲ್ಲ.');}};r.readAsText(f);e.target.value='';};
+load();render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed', err));
+  });
+}
+})();
+</script>
+</body>
+</html>
