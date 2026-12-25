@@ -1,224 +1,156 @@
 <!doctype html>
 <html lang="kn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#00834b">
-<meta name="description" content="Gouli Paints Haveri Product Price Catalogue">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Gouli Paints">
-<title>GOULI PAINTS – Product Price Catalogue</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#00854f">
+<title>GOULI PAINTS | Painters Rewards</title>
 <style>
-:root{--green:#00834b;--dark:#006b3d;--bg:#f1f6f3;--ink:#17231d;--muted:#758078;--line:#dce5df}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Kannada",sans-serif;color:var(--ink)}
-header{background:var(--green);color:white;padding:24px 18px 22px;border-radius:0 0 24px 24px}
-.brand{font-size:27px;font-weight:800;letter-spacing:.3px}.sub{font-size:12px;letter-spacing:2px;opacity:.85;margin-top:2px}
-h1{font-size:21px;margin:28px 0 18px}.search{width:100%;padding:16px 18px;border:0;border-radius:18px;font-size:17px;outline:none}
-main{max-width:760px;margin:auto;padding:18px 16px 40px}
-.categories{display:flex;gap:10px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}
-.cat{border:1px solid var(--line);background:white;border-radius:30px;padding:11px 18px;white-space:nowrap;font-size:15px}
-.cat.active{background:var(--green);color:white;border-color:var(--green)}
-.summary{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-weight:700}
-.count{color:var(--muted);font-weight:500}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
-.photo{height:132px;background:#e8efea;display:flex;align-items:center;justify-content:center;color:#8b9990;font-size:13px}
-.photo img{width:100%;height:100%;object-fit:contain;background:white}
-.info{padding:12px}.name{font-size:16px;font-weight:700;overflow-wrap:anywhere}.packing{font-size:13px;color:var(--muted);margin-top:4px}.price{font-size:20px;font-weight:800;color:var(--green);margin-top:8px}
-.empty{text-align:center;color:var(--muted);padding:55px 10px;font-size:16px;grid-column:1/-1}
-.admin{margin:26px 0 0;background:white;border:1px solid var(--line);border-radius:18px;padding:16px}
-.admin h2{margin:0 0 8px;font-size:20px}.hint{font-size:13px;color:var(--muted);line-height:1.6}
-.field{width:100%;padding:13px 14px;border:1px solid #d5ded8;border-radius:12px;font-size:16px;margin:7px 0;background:white}
-.btn{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;background:var(--green);color:white}
-.btn.secondary{background:#e8f2ec;color:var(--dark)}.btn.danger{background:#fff0ef;color:#b42318}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.admin-list{margin-top:14px}
-.admin-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.admin-row img{width:48px;height:48px;object-fit:contain;background:#f2f5f3;border-radius:8px}
-.admin-row .grow{flex:1;min-width:0}.admin-row small{display:block;color:var(--muted)}
-.hidden{display:none!important}footer{text-align:center;color:#8a968e;font-size:12px;padding:20px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:155px}}
-</style>
-</head>
+:root{--green:#00854f;--deep:#006b40;--bg:#eff6f2;--ink:#17231d;--muted:#718078;--line:#dce7e0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Kannada",sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:28px 20px 24px;border-radius:0 0 30px 30px}
+.brand{font-size:30px;font-weight:800;letter-spacing:.3px;display:inline-block;user-select:none;cursor:pointer}
+.sub{letter-spacing:3px;font-size:11px;margin-top:6px;color:#d5f4e4}
+h1{font-size:22px;margin:28px 0 15px}main{max-width:760px;margin:auto;padding:18px 16px 50px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 3px 14px #1231}
+input,select,button{font:inherit}input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;margin:6px 0 12px}
+button{border:0;border-radius:13px;background:var(--green);color:#fff;padding:13px 17px;font-weight:700;cursor:pointer}
+button.secondary{background:#e7f3ec;color:var(--deep)}button.danger{background:#b83232}button.small{padding:8px 11px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:white;border:1px solid var(--line);border-radius:18px;padding:16px}
+.tile strong{display:block;font-size:22px;color:var(--green);margin-top:8px}
+.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.tabs{display:flex;gap:8px;overflow:auto;padding:6px 0 12px}.tabs button{white-space:nowrap;background:#fff;color:#222;border:1px solid var(--line);border-radius:30px}
+.tabs button.active{background:var(--green);color:white}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+h2{font-size:19px;margin:4px 0 14px}h3{font-size:16px;margin:0 0 6px}
+.notice{background:#fff7df;border:1px solid #f0dfa9;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.stat{font-size:28px;font-weight:800;color:var(--green)}
+label{font-size:13px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:620px){main{padding-top:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
 <body>
 <header>
-  <div class="brand" id="brandTap">GOULI PAINTS</div>
-  <div class="sub">HAVERI · PRODUCT PRICE CATALOGUE</div>
-  <h1>ನಿಮಗೆ ಬೇಕಾದ ವಸ್ತುವನ್ನು ಹುಡುಕಿ</h1>
-  <input id="search" class="search" placeholder="🔎 ಉತ್ಪನ್ನದ ಹೆಸರು ಹುಡುಕಿ..." autocomplete="off">
+ <div class="brand" id="brand">GOULI PAINTS</div>
+ <div class="sub">HAVERI · PAINTERS REWARDS</div>
+ <h1 id="headline">Scan Code & Earn Points</h1>
+ <div class="muted" style="color:#e1f4e9">Earn points · Redeem gifts</div>
 </header>
 <main>
-  <nav class="categories" id="categories"></nav>
-  <div class="summary"><span id="listTitle">ಎಲ್ಲಾ ವಸ್ತುಗಳು</span><span class="count" id="count">0 ವಸ್ತುಗಳು</span></div>
-  <section class="grid" id="products"></section>
-  <section class="admin hidden" id="admin">
-    <h2>Admin ನಿರ್ವಹಣೆ</h2>
-    <div class="hint">ಸರಕುಗಳು ಮತ್ತು ಫೋಟೋಗಳು ಈ ಬ್ರೌಸರ್‌ನ IndexedDB ಸಂಗ್ರಹದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</div>
-    <form id="productForm">
-      <input class="field" id="pname" placeholder="ವಸ್ತುವಿನ ಹೆಸರು" required>
-      <input class="field" id="packing" placeholder="ಪ್ಯಾಕಿಂಗ್ (ಉದಾ: 1L, 20L, 5KG)" required>
-      <input class="field" id="price" type="number" min="0" step="0.01" placeholder="ಮಾರಾಟದ ಬೆಲೆ (₹)" required>
-      <select class="field" id="category">
-        <option>Paint</option><option>Primer</option><option>Putty</option><option>Waterproofing</option><option>Others</option>
-      </select>
-      <input class="field" id="photo" type="file" accept="image/*">
-      <div class="hint">ಉತ್ಪನ್ನದ ಫೋಟೋ ಐಚ್ಛಿಕ. ಹೊಸ ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ ಈಗಿರುವ ಫೋಟೋ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</div>
-      <div class="actions"><button class="btn" type="submit" id="saveBtn">ಸರಕು ಸೇರಿಸಿ</button><button class="btn secondary hidden" type="button" id="cancelEdit">ರದ್ದುಮಾಡಿ</button></div>
-    </form>
-    <div class="actions">
-      <button class="btn secondary" id="exportBtn" type="button">ಡೇಟಾ Backup ಮಾಡಿ</button>
-      <button class="btn secondary" id="importBtn" type="button">Backup ಮರಳಿ ಹಾಕಿ</button>
-      <input id="backupFile" type="file" accept="application/json" class="hidden">
-    </div>
-    <div class="admin-list" id="adminList"></div>
-    <div class="actions"><button class="btn danger" id="closeAdmin" type="button">Admin ಮುಚ್ಚಿ</button></div>
-  </section>
-</main>
-<footer>GOULI PAINTS · HAVERI</footer>
-<script>
-(function(){
-'use strict';
-const DB_NAME='gouli_paints_db';
-const DB_VERSION=1;
-const STORE='catalogue';
-const RECORD_KEY='products';
-const LEGACY_KEY='gouli_paints_catalogue_v1';
-const cats=['ಎಲ್ಲಾ','Paint','Primer','Putty','Waterproofing','Others'];
-let items=[], selected='ಎಲ್ಲಾ', editing=null, imageData='', db;
-const $=id=>document.getElementById(id);
+<section id="home">
+ <div class="panel">
+  <h2>Painter Login</h2>
+  <label>Mobile Number / User ID</label><input id="loginMobile" inputmode="numeric" placeholder="Enter your mobile number">
+  <label>Password</label><input id="loginPass" type="password" placeholder="Password">
+  <button style="width:100%" onclick="login()">Login</button>
+  <p class="muted">Only painters with an account created by the Admin can log in.</p>
+ </div>
+ <div class="grid">
+  <div class="tile"><span class="muted">Economy</span><strong>5 pts/L</strong></div>
+  <div class="tile"><span class="muted">Mid</span><strong>10 pts/L</strong></div>
+  <div class="tile"><span class="muted">Premium</span><strong>20 pts/L</strong></div>
+  <div class="tile"><span class="muted">Luxury</span><strong>30 pts/L</strong></div>
+ </div>
+</section>
 
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    const request=indexedDB.open(DB_NAME,DB_VERSION);
-    request.onupgradeneeded=()=>{const d=request.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE);};
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error||new Error('IndexedDB ತೆರೆಯಲಾಗಲಿಲ್ಲ'));
-  });
+<section id="painter" class="hidden">
+ <div class="panel">
+  <div class="row"><div><h2 id="welcome">Welcome</h2><div class="muted">Your Total Points</div></div><div class="stat" id="myPoints">0</div></div>
+ </div>
+ <div class="panel">
+  <h2>Sticker Code Scan / Enter</h2>
+  <label>Code</label><input id="redeemCode" placeholder="Example: RT12T5" autocapitalize="characters">
+  <button style="width:100%" onclick="redeemCode()">Submit Code</button>
+  <p class="muted">Each sticker code can be used only once.</p>
+ </div>
+ <div class="panel"><h2>Gift Rewards</h2><div id="painterGifts"></div></div>
+ <div class="panel"><h2>My Scan History</h2><div id="myHistory"></div></div>
+ <button class="secondary" onclick="logout()">Logout</button>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="panel">
+  <div class="row"><div><h2>Admin Dashboard</h2><div class="muted">GOULI PAINTS Rewards Control</div></div><button class="secondary small" onclick="logout()">Logout</button></div>
+  <div class="grid">
+   <div class="tile"><span class="muted">Painters</span><div class="stat" id="statPainters">0</div></div>
+   <div class="tile"><span class="muted">Total Codes</span><div class="stat" id="statCodes">0</div></div>
+   <div class="tile"><span class="muted">Used Codes</span><div class="stat" id="statUsed">0</div></div>
+   <div class="tile"><span class="muted">Gifts</span><div class="stat" id="statGifts">0</div></div>
+  </div>
+ </div>
+ <div class="tabs">
+  <button class="active" onclick="adminTab('painters',this)">Painters</button>
+  <button onclick="adminTab('codes',this)">Codes</button>
+  <button onclick="adminTab('gifts',this)">Gifts</button>
+  <button onclick="adminTab('history',this)">History</button>
+ </div>
+ <div id="tab-painters" class="panel">
+  <h2>Add Painter</h2><label>Painter Name</label><input id="newName" placeholder="Enter painter name">
+  <label>Mobile Number (User ID)</label><input id="newMobile" inputmode="numeric" placeholder="10 digit mobile number">
+  <label>Password</label><input id="newPassword" placeholder="Painter password">
+  <button onclick="addPainter()">Create Painter Account</button>
+  <div id="paintersList" style="margin-top:15px"></div>
+ </div>
+ <div id="tab-codes" class="panel hidden">
+  <h2>Generate Sticker Codes</h2>
+  <p class="muted">560 unique sticker codes are included. Download the CSV file to print the stickers.</p>
+  <button onclick="generateCodes()">Codes Ready ✓</button>
+  <button class="secondary" onclick="downloadCodes()">Download CSV</button>
+  <div id="codesSummary" style="margin-top:14px"></div>
+  <div class="notice">Existing codes are kept to prevent duplicate code generation.</div>
+ </div>
+ <div id="tab-gifts" class="panel hidden">
+  <h2 id="giftFormTitle">Add Gift</h2><input id="giftEditId" type="hidden">
+  <label>Gift Name</label><input id="giftName" placeholder="Example: T-Shirt">
+  <label>Required Points</label><input id="giftPoints" type="number" min="1" placeholder="1000">
+  <label>Gift Description (optional)</label><input id="giftDesc" placeholder="Enter optional gift details">
+  <button onclick="saveGift()">Save Gift</button> <button class="secondary" onclick="clearGiftForm()">Cancel</button>
+  <div id="giftsList" style="margin-top:15px"></div>
+ </div>
+ <div id="tab-history" class="panel hidden"><h2>All Scan History</h2><div id="allHistory"></div></div>
+</section>
+<footer>© GOULI PAINTS · Painters Rewards</footer>
+</main>
+<script>
+const PRESET_CODES=[{"code":"HW99T7","category":"Economy","size":1,"points":5,"used":false},{"code":"VX35Y9","category":"Economy","size":1,"points":5,"used":false},{"code":"MD98W5","category":"Economy","size":1,"points":5,"used":false},{"code":"QX26T3","category":"Economy","size":1,"points":5,"used":false},{"code":"PB25Q9","category":"Economy","size":1,"points":5,"used":false},{"code":"RB85S5","category":"Economy","size":1,"points":5,"used":false},{"code":"HL57X3","category":"Economy","size":1,"points":5,"used":false},{"code":"SR58F3","category":"Economy","size":1,"points":5,"used":false},{"code":"TS93N7","category":"Economy","size":1,"points":5,"used":false},{"code":"LY87L2","category":"Economy","size":1,"points":5,"used":false},{"code":"HM27W7","category":"Economy","size":1,"points":5,"used":false},{"code":"ZP93U8","category":"Economy","size":1,"points":5,"used":false},{"code":"YV36X8","category":"Economy","size":1,"points":5,"used":false},{"code":"KA38S3","category":"Economy","size":1,"points":5,"used":false},{"code":"JN54B9","category":"Economy","size":1,"points":5,"used":false},{"code":"GV77D4","category":"Economy","size":1,"points":5,"used":false},{"code":"GZ76H9","category":"Economy","size":1,"points":5,"used":false},{"code":"XD83W5","category":"Economy","size":1,"points":5,"used":false},{"code":"CG23G9","category":"Economy","size":1,"points":5,"used":false},{"code":"XZ65X4","category":"Economy","size":1,"points":5,"used":false},{"code":"QP34F6","category":"Economy","size":1,"points":5,"used":false},{"code":"WF85R6","category":"Economy","size":1,"points":5,"used":false},{"code":"NY25D2","category":"Economy","size":1,"points":5,"used":false},{"code":"SG35D5","category":"Economy","size":1,"points":5,"used":false},{"code":"VU29F9","category":"Economy","size":1,"points":5,"used":false},{"code":"VN74F4","category":"Economy","size":1,"points":5,"used":false},{"code":"SW47X5","category":"Economy","size":1,"points":5,"used":false},{"code":"MC73Z7","category":"Economy","size":1,"points":5,"used":false},{"code":"QH63M6","category":"Economy","size":1,"points":5,"used":false},{"code":"LX99D8","category":"Economy","size":1,"points":5,"used":false},{"code":"JY42D2","category":"Economy","size":1,"points":5,"used":false},{"code":"UT94K2","category":"Economy","size":1,"points":5,"used":false},{"code":"ZA48T7","category":"Economy","size":1,"points":5,"used":false},{"code":"HY69S6","category":"Economy","size":1,"points":5,"used":false},{"code":"ZY26X6","category":"Economy","size":1,"points":5,"used":false},{"code":"MW68Z9","category":"Economy","size":1,"points":5,"used":false},{"code":"YN74A6","category":"Economy","size":1,"points":5,"used":false},{"code":"HU59U6","category":"Economy","size":1,"points":5,"used":false},{"code":"CF96C7","category":"Economy","size":1,"points":5,"used":false},{"code":"LP94L9","category":"Economy","size":1,"points":5,"used":false},{"code":"LX85U2","category":"Economy","size":1,"points":5,"used":false},{"code":"AG75N7","category":"Economy","size":1,"points":5,"used":false},{"code":"JS66Y7","category":"Economy","size":1,"points":5,"used":false},{"code":"BE23U4","category":"Economy","size":1,"points":5,"used":false},{"code":"FQ97Z9","category":"Economy","size":1,"points":5,"used":false},{"code":"BG56V5","category":"Economy","size":1,"points":5,"used":false},{"code":"SZ24K2","category":"Economy","size":1,"points":5,"used":false},{"code":"WA55B9","category":"Economy","size":1,"points":5,"used":false},{"code":"YR53E3","category":"Economy","size":1,"points":5,"used":false},{"code":"JL45Q4","category":"Economy","size":1,"points":5,"used":false},{"code":"BU96Y6","category":"Economy","size":4,"points":20,"used":false},{"code":"GL39Q2","category":"Economy","size":4,"points":20,"used":false},{"code":"CP48U4","category":"Economy","size":4,"points":20,"used":false},{"code":"BU43Q5","category":"Economy","size":4,"points":20,"used":false},{"code":"CD64E7","category":"Economy","size":4,"points":20,"used":false},{"code":"DX47V7","category":"Economy","size":4,"points":20,"used":false},{"code":"DG65D4","category":"Economy","size":4,"points":20,"used":false},{"code":"SQ66U4","category":"Economy","size":4,"points":20,"used":false},{"code":"CB46Z8","category":"Economy","size":4,"points":20,"used":false},{"code":"RL79N5","category":"Economy","size":4,"points":20,"used":false},{"code":"ZG47Z2","category":"Economy","size":4,"points":20,"used":false},{"code":"DL88X2","category":"Economy","size":4,"points":20,"used":false},{"code":"FE96Y4","category":"Economy","size":4,"points":20,"used":false},{"code":"XT95H3","category":"Economy","size":4,"points":20,"used":false},{"code":"TR72H4","category":"Economy","size":4,"points":20,"used":false},{"code":"QV64D7","category":"Economy","size":4,"points":20,"used":false},{"code":"HS58F6","category":"Economy","size":4,"points":20,"used":false},{"code":"JP73W8","category":"Economy","size":4,"points":20,"used":false},{"code":"TW56C6","category":"Economy","size":4,"points":20,"used":false},{"code":"VK99B3","category":"Economy","size":4,"points":20,"used":false},{"code":"TL43C2","category":"Economy","size":10,"points":50,"used":false},{"code":"EN86P7","category":"Economy","size":10,"points":50,"used":false},{"code":"WT95S3","category":"Economy","size":10,"points":50,"used":false},{"code":"RT95T3","category":"Economy","size":10,"points":50,"used":false},{"code":"AS44N9","category":"Economy","size":10,"points":50,"used":false},{"code":"JS62C3","category":"Economy","size":10,"points":50,"used":false},{"code":"MF45P4","category":"Economy","size":10,"points":50,"used":false},{"code":"YQ63C9","category":"Economy","size":10,"points":50,"used":false},{"code":"LB75Q9","category":"Economy","size":10,"points":50,"used":false},{"code":"VH85B2","category":"Economy","size":10,"points":50,"used":false},{"code":"BA62X7","category":"Economy","size":10,"points":50,"used":false},{"code":"EV47H5","category":"Economy","size":10,"points":50,"used":false},{"code":"QP24Y5","category":"Economy","size":10,"points":50,"used":false},{"code":"AM83D6","category":"Economy","size":10,"points":50,"used":false},{"code":"WA25H2","category":"Economy","size":10,"points":50,"used":false},{"code":"UR33K3","category":"Economy","size":10,"points":50,"used":false},{"code":"SY78T9","category":"Economy","size":10,"points":50,"used":false},{"code":"SG48V4","category":"Economy","size":10,"points":50,"used":false},{"code":"WM85V2","category":"Economy","size":10,"points":50,"used":false},{"code":"LF35K4","category":"Economy","size":10,"points":50,"used":false},{"code":"SG43B8","category":"Economy","size":20,"points":100,"used":false},{"code":"EV85K5","category":"Economy","size":20,"points":100,"used":false},{"code":"VD29A3","category":"Economy","size":20,"points":100,"used":false},{"code":"DN68X4","category":"Economy","size":20,"points":100,"used":false},{"code":"ZM92E4","category":"Economy","size":20,"points":100,"used":false},{"code":"LH26P3","category":"Economy","size":20,"points":100,"used":false},{"code":"GS36S5","category":"Economy","size":20,"points":100,"used":false},{"code":"MD59A6","category":"Economy","size":20,"points":100,"used":false},{"code":"QU32F2","category":"Economy","size":20,"points":100,"used":false},{"code":"DW89R7","category":"Economy","size":20,"points":100,"used":false},{"code":"UQ49E5","category":"Economy","size":20,"points":100,"used":false},{"code":"XM96B9","category":"Economy","size":20,"points":100,"used":false},{"code":"NY79R4","category":"Economy","size":20,"points":100,"used":false},{"code":"KK83V7","category":"Economy","size":20,"points":100,"used":false},{"code":"AC82N4","category":"Economy","size":20,"points":100,"used":false},{"code":"HW66Q5","category":"Economy","size":20,"points":100,"used":false},{"code":"VK95Z6","category":"Economy","size":20,"points":100,"used":false},{"code":"EC69S2","category":"Economy","size":20,"points":100,"used":false},{"code":"XL85B2","category":"Economy","size":20,"points":100,"used":false},{"code":"UG95K4","category":"Economy","size":20,"points":100,"used":false},{"code":"VE53R3","category":"Economy","size":20,"points":100,"used":false},{"code":"KV54R6","category":"Economy","size":20,"points":100,"used":false},{"code":"JW85E3","category":"Economy","size":20,"points":100,"used":false},{"code":"KJ34V4","category":"Economy","size":20,"points":100,"used":false},{"code":"ZL34Z4","category":"Economy","size":20,"points":100,"used":false},{"code":"ET68Q2","category":"Economy","size":20,"points":100,"used":false},{"code":"LF32W7","category":"Economy","size":20,"points":100,"used":false},{"code":"XP82U6","category":"Economy","size":20,"points":100,"used":false},{"code":"XU69P5","category":"Economy","size":20,"points":100,"used":false},{"code":"EN55R7","category":"Economy","size":20,"points":100,"used":false},{"code":"FT67Q5","category":"Economy","size":20,"points":100,"used":false},{"code":"KU75A3","category":"Economy","size":20,"points":100,"used":false},{"code":"EZ53W8","category":"Economy","size":20,"points":100,"used":false},{"code":"GR95Z5","category":"Economy","size":20,"points":100,"used":false},{"code":"ED85K6","category":"Economy","size":20,"points":100,"used":false},{"code":"NN98M9","category":"Economy","size":20,"points":100,"used":false},{"code":"ZG83P5","category":"Economy","size":20,"points":100,"used":false},{"code":"ZT69E5","category":"Economy","size":20,"points":100,"used":false},{"code":"AK54M8","category":"Economy","size":20,"points":100,"used":false},{"code":"TF57H4","category":"Economy","size":20,"points":100,"used":false},{"code":"DF46V2","category":"Economy","size":20,"points":100,"used":false},{"code":"ZE94R9","category":"Economy","size":20,"points":100,"used":false},{"code":"MD85C8","category":"Economy","size":20,"points":100,"used":false},{"code":"KY67M6","category":"Economy","size":20,"points":100,"used":false},{"code":"AH77U7","category":"Economy","size":20,"points":100,"used":false},{"code":"ZM32A8","category":"Economy","size":20,"points":100,"used":false},{"code":"XB77V6","category":"Economy","size":20,"points":100,"used":false},{"code":"WS25V3","category":"Economy","size":20,"points":100,"used":false},{"code":"QQ66X8","category":"Economy","size":20,"points":100,"used":false},{"code":"FC47F9","category":"Economy","size":20,"points":100,"used":false},{"code":"GW38V4","category":"Mid","size":1,"points":10,"used":false},{"code":"AA57S5","category":"Mid","size":1,"points":10,"used":false},{"code":"SL23D4","category":"Mid","size":1,"points":10,"used":false},{"code":"UH29M7","category":"Mid","size":1,"points":10,"used":false},{"code":"DX88B7","category":"Mid","size":1,"points":10,"used":false},{"code":"UL94Y6","category":"Mid","size":1,"points":10,"used":false},{"code":"BG93N4","category":"Mid","size":1,"points":10,"used":false},{"code":"BR57C7","category":"Mid","size":1,"points":10,"used":false},{"code":"QK68W3","category":"Mid","size":1,"points":10,"used":false},{"code":"VT49A9","category":"Mid","size":1,"points":10,"used":false},{"code":"DF59M7","category":"Mid","size":1,"points":10,"used":false},{"code":"CS85T9","category":"Mid","size":1,"points":10,"used":false},{"code":"HA35T2","category":"Mid","size":1,"points":10,"used":false},{"code":"QG24Y3","category":"Mid","size":1,"points":10,"used":false},{"code":"LF37H2","category":"Mid","size":1,"points":10,"used":false},{"code":"WQ44S7","category":"Mid","size":1,"points":10,"used":false},{"code":"VE78A2","category":"Mid","size":1,"points":10,"used":false},{"code":"PV93T7","category":"Mid","size":1,"points":10,"used":false},{"code":"KH46V2","category":"Mid","size":1,"points":10,"used":false},{"code":"WM48J2","category":"Mid","size":1,"points":10,"used":false},{"code":"NS34L4","category":"Mid","size":1,"points":10,"used":false},{"code":"MK85C5","category":"Mid","size":1,"points":10,"used":false},{"code":"KK73C8","category":"Mid","size":1,"points":10,"used":false},{"code":"BT95M8","category":"Mid","size":1,"points":10,"used":false},{"code":"TM59Q3","category":"Mid","size":1,"points":10,"used":false},{"code":"UU25G2","category":"Mid","size":1,"points":10,"used":false},{"code":"CL33X8","category":"Mid","size":1,"points":10,"used":false},{"code":"UZ39U8","category":"Mid","size":1,"points":10,"used":false},{"code":"CK77B5","category":"Mid","size":1,"points":10,"used":false},{"code":"HL69S3","category":"Mid","size":1,"points":10,"used":false},{"code":"MT22N9","category":"Mid","size":1,"points":10,"used":false},{"code":"XW53F6","category":"Mid","size":1,"points":10,"used":false},{"code":"UV68W6","category":"Mid","size":1,"points":10,"used":false},{"code":"MF33K2","category":"Mid","size":1,"points":10,"used":false},{"code":"FK84M8","category":"Mid","size":1,"points":10,"used":false},{"code":"QV83D6","category":"Mid","size":1,"points":10,"used":false},{"code":"SN22N4","category":"Mid","size":1,"points":10,"used":false},{"code":"BJ99F7","category":"Mid","size":1,"points":10,"used":false},{"code":"NU86N4","category":"Mid","size":1,"points":10,"used":false},{"code":"BB23U6","category":"Mid","size":1,"points":10,"used":false},{"code":"KR94Q3","category":"Mid","size":1,"points":10,"used":false},{"code":"JQ29D2","category":"Mid","size":1,"points":10,"used":false},{"code":"JV32M9","category":"Mid","size":1,"points":10,"used":false},{"code":"ZE36P5","category":"Mid","size":1,"points":10,"used":false},{"code":"LK38V2","category":"Mid","size":1,"points":10,"used":false},{"code":"UM26W7","category":"Mid","size":1,"points":10,"used":false},{"code":"ZP95W9","category":"Mid","size":1,"points":10,"used":false},{"code":"SX59B2","category":"Mid","size":1,"points":10,"used":false},{"code":"QU43G7","category":"Mid","size":1,"points":10,"used":false},{"code":"EL43H5","category":"Mid","size":1,"points":10,"used":false},{"code":"EG52Y3","category":"Mid","size":4,"points":40,"used":false},{"code":"WZ32H5","category":"Mid","size":4,"points":40,"used":false},{"code":"YV67D6","category":"Mid","size":4,"points":40,"used":false},{"code":"SV67M2","category":"Mid","size":4,"points":40,"used":false},{"code":"UX36K8","category":"Mid","size":4,"points":40,"used":false},{"code":"RW29Y6","category":"Mid","size":4,"points":40,"used":false},{"code":"EN85Q9","category":"Mid","size":4,"points":40,"used":false},{"code":"PU32W6","category":"Mid","size":4,"points":40,"used":false},{"code":"YF69V2","category":"Mid","size":4,"points":40,"used":false},{"code":"TL66F6","category":"Mid","size":4,"points":40,"used":false},{"code":"WB58H9","category":"Mid","size":4,"points":40,"used":false},{"code":"BF74G2","category":"Mid","size":4,"points":40,"used":false},{"code":"CZ79D5","category":"Mid","size":4,"points":40,"used":false},{"code":"JR47F4","category":"Mid","size":4,"points":40,"used":false},{"code":"JX55Q2","category":"Mid","size":4,"points":40,"used":false},{"code":"CK92D8","category":"Mid","size":4,"points":40,"used":false},{"code":"YT65Y3","category":"Mid","size":4,"points":40,"used":false},{"code":"GN33W6","category":"Mid","size":4,"points":40,"used":false},{"code":"UX94L3","category":"Mid","size":4,"points":40,"used":false},{"code":"LZ92K2","category":"Mid","size":4,"points":40,"used":false},{"code":"QJ57J4","category":"Mid","size":10,"points":100,"used":false},{"code":"NJ43J2","category":"Mid","size":10,"points":100,"used":false},{"code":"QD48W2","category":"Mid","size":10,"points":100,"used":false},{"code":"LE54B4","category":"Mid","size":10,"points":100,"used":false},{"code":"MV99R4","category":"Mid","size":10,"points":100,"used":false},{"code":"DK39X4","category":"Mid","size":10,"points":100,"used":false},{"code":"JV27R6","category":"Mid","size":10,"points":100,"used":false},{"code":"RF24B2","category":"Mid","size":10,"points":100,"used":false},{"code":"YW38U4","category":"Mid","size":10,"points":100,"used":false},{"code":"CY28P3","category":"Mid","size":10,"points":100,"used":false},{"code":"CP54E2","category":"Mid","size":10,"points":100,"used":false},{"code":"NU24Z4","category":"Mid","size":10,"points":100,"used":false},{"code":"RE33X3","category":"Mid","size":10,"points":100,"used":false},{"code":"QX77J7","category":"Mid","size":10,"points":100,"used":false},{"code":"YF63G9","category":"Mid","size":10,"points":100,"used":false},{"code":"HR65D7","category":"Mid","size":10,"points":100,"used":false},{"code":"WG42K3","category":"Mid","size":10,"points":100,"used":false},{"code":"HF58R6","category":"Mid","size":10,"points":100,"used":false},{"code":"SS62H8","category":"Mid","size":10,"points":100,"used":false},{"code":"DL87Y6","category":"Mid","size":10,"points":100,"used":false},{"code":"TL28N3","category":"Mid","size":20,"points":200,"used":false},{"code":"PE45A2","category":"Mid","size":20,"points":200,"used":false},{"code":"EN24C8","category":"Mid","size":20,"points":200,"used":false},{"code":"DT56Q7","category":"Mid","size":20,"points":200,"used":false},{"code":"DY22H5","category":"Mid","size":20,"points":200,"used":false},{"code":"UD44V2","category":"Mid","size":20,"points":200,"used":false},{"code":"NG48D6","category":"Mid","size":20,"points":200,"used":false},{"code":"EM53S9","category":"Mid","size":20,"points":200,"used":false},{"code":"DM93V2","category":"Mid","size":20,"points":200,"used":false},{"code":"TE74K5","category":"Mid","size":20,"points":200,"used":false},{"code":"RU43B6","category":"Mid","size":20,"points":200,"used":false},{"code":"KX63Q4","category":"Mid","size":20,"points":200,"used":false},{"code":"QT67X9","category":"Mid","size":20,"points":200,"used":false},{"code":"KY78E3","category":"Mid","size":20,"points":200,"used":false},{"code":"PL76E3","category":"Mid","size":20,"points":200,"used":false},{"code":"PM38T5","category":"Mid","size":20,"points":200,"used":false},{"code":"FC34U8","category":"Mid","size":20,"points":200,"used":false},{"code":"RJ26B6","category":"Mid","size":20,"points":200,"used":false},{"code":"ZS52Y8","category":"Mid","size":20,"points":200,"used":false},{"code":"AK35C9","category":"Mid","size":20,"points":200,"used":false},{"code":"NJ74G7","category":"Mid","size":20,"points":200,"used":false},{"code":"DU78T8","category":"Mid","size":20,"points":200,"used":false},{"code":"AV45P3","category":"Mid","size":20,"points":200,"used":false},{"code":"GC28T9","category":"Mid","size":20,"points":200,"used":false},{"code":"DB26H3","category":"Mid","size":20,"points":200,"used":false},{"code":"WX77Z5","category":"Mid","size":20,"points":200,"used":false},{"code":"NA96G2","category":"Mid","size":20,"points":200,"used":false},{"code":"HU35P7","category":"Mid","size":20,"points":200,"used":false},{"code":"UK52L8","category":"Mid","size":20,"points":200,"used":false},{"code":"QB37L9","category":"Mid","size":20,"points":200,"used":false},{"code":"NJ76W9","category":"Mid","size":20,"points":200,"used":false},{"code":"ES79S7","category":"Mid","size":20,"points":200,"used":false},{"code":"ZZ76J5","category":"Mid","size":20,"points":200,"used":false},{"code":"XE93F8","category":"Mid","size":20,"points":200,"used":false},{"code":"UB57H6","category":"Mid","size":20,"points":200,"used":false},{"code":"WZ27F3","category":"Mid","size":20,"points":200,"used":false},{"code":"GR87K8","category":"Mid","size":20,"points":200,"used":false},{"code":"AC68K7","category":"Mid","size":20,"points":200,"used":false},{"code":"NY72T5","category":"Mid","size":20,"points":200,"used":false},{"code":"MG88B2","category":"Mid","size":20,"points":200,"used":false},{"code":"TP23K4","category":"Mid","size":20,"points":200,"used":false},{"code":"DG33G9","category":"Mid","size":20,"points":200,"used":false},{"code":"UB69V7","category":"Mid","size":20,"points":200,"used":false},{"code":"RJ92P4","category":"Mid","size":20,"points":200,"used":false},{"code":"CF59Y5","category":"Mid","size":20,"points":200,"used":false},{"code":"VW26D5","category":"Mid","size":20,"points":200,"used":false},{"code":"SF98S8","category":"Mid","size":20,"points":200,"used":false},{"code":"WW79M2","category":"Mid","size":20,"points":200,"used":false},{"code":"SB93Y2","category":"Mid","size":20,"points":200,"used":false},{"code":"VP66T9","category":"Mid","size":20,"points":200,"used":false},{"code":"VM82Q8","category":"Premium","size":1,"points":20,"used":false},{"code":"JH63U8","category":"Premium","size":1,"points":20,"used":false},{"code":"GP54R6","category":"Premium","size":1,"points":20,"used":false},{"code":"DJ88J8","category":"Premium","size":1,"points":20,"used":false},{"code":"CX68E5","category":"Premium","size":1,"points":20,"used":false},{"code":"WC35Y7","category":"Premium","size":1,"points":20,"used":false},{"code":"TA38J7","category":"Premium","size":1,"points":20,"used":false},{"code":"ZF42Z6","category":"Premium","size":1,"points":20,"used":false},{"code":"CZ25Y2","category":"Premium","size":1,"points":20,"used":false},{"code":"BR68H7","category":"Premium","size":1,"points":20,"used":false},{"code":"QM69L3","category":"Premium","size":1,"points":20,"used":false},{"code":"SP64X8","category":"Premium","size":1,"points":20,"used":false},{"code":"BQ76D3","category":"Premium","size":1,"points":20,"used":false},{"code":"AX97P4","category":"Premium","size":1,"points":20,"used":false},{"code":"MB82J5","category":"Premium","size":1,"points":20,"used":false},{"code":"GL36L8","category":"Premium","size":1,"points":20,"used":false},{"code":"KF94H7","category":"Premium","size":1,"points":20,"used":false},{"code":"MX89F6","category":"Premium","size":1,"points":20,"used":false},{"code":"ZD86M9","category":"Premium","size":1,"points":20,"used":false},{"code":"NQ78Q6","category":"Premium","size":1,"points":20,"used":false},{"code":"XU35G9","category":"Premium","size":1,"points":20,"used":false},{"code":"TN74S6","category":"Premium","size":1,"points":20,"used":false},{"code":"FQ63A4","category":"Premium","size":1,"points":20,"used":false},{"code":"DS97D4","category":"Premium","size":1,"points":20,"used":false},{"code":"TB22U6","category":"Premium","size":1,"points":20,"used":false},{"code":"VA22S6","category":"Premium","size":1,"points":20,"used":false},{"code":"CJ22D4","category":"Premium","size":1,"points":20,"used":false},{"code":"TQ59H3","category":"Premium","size":1,"points":20,"used":false},{"code":"KR89X9","category":"Premium","size":1,"points":20,"used":false},{"code":"YF47V5","category":"Premium","size":1,"points":20,"used":false},{"code":"KG74B2","category":"Premium","size":1,"points":20,"used":false},{"code":"KT82A2","category":"Premium","size":1,"points":20,"used":false},{"code":"HL55U8","category":"Premium","size":1,"points":20,"used":false},{"code":"DE43V7","category":"Premium","size":1,"points":20,"used":false},{"code":"WW73B6","category":"Premium","size":1,"points":20,"used":false},{"code":"EA43D6","category":"Premium","size":1,"points":20,"used":false},{"code":"ZD75H5","category":"Premium","size":1,"points":20,"used":false},{"code":"XN63C9","category":"Premium","size":1,"points":20,"used":false},{"code":"XS27T8","category":"Premium","size":1,"points":20,"used":false},{"code":"DL52W3","category":"Premium","size":1,"points":20,"used":false},{"code":"WN87H3","category":"Premium","size":1,"points":20,"used":false},{"code":"UQ45Q8","category":"Premium","size":1,"points":20,"used":false},{"code":"MF94P4","category":"Premium","size":1,"points":20,"used":false},{"code":"CL97F3","category":"Premium","size":1,"points":20,"used":false},{"code":"NJ49T4","category":"Premium","size":1,"points":20,"used":false},{"code":"VB68A5","category":"Premium","size":1,"points":20,"used":false},{"code":"KZ75V6","category":"Premium","size":1,"points":20,"used":false},{"code":"VL59W5","category":"Premium","size":1,"points":20,"used":false},{"code":"TD44D2","category":"Premium","size":1,"points":20,"used":false},{"code":"SD26E6","category":"Premium","size":1,"points":20,"used":false},{"code":"UX98J7","category":"Premium","size":4,"points":80,"used":false},{"code":"VV93F3","category":"Premium","size":4,"points":80,"used":false},{"code":"PB87S7","category":"Premium","size":4,"points":80,"used":false},{"code":"DG88C9","category":"Premium","size":4,"points":80,"used":false},{"code":"PN63P3","category":"Premium","size":4,"points":80,"used":false},{"code":"XH72S5","category":"Premium","size":4,"points":80,"used":false},{"code":"CJ88L6","category":"Premium","size":4,"points":80,"used":false},{"code":"WX24D6","category":"Premium","size":4,"points":80,"used":false},{"code":"HG79L6","category":"Premium","size":4,"points":80,"used":false},{"code":"XT87M3","category":"Premium","size":4,"points":80,"used":false},{"code":"AW33U4","category":"Premium","size":4,"points":80,"used":false},{"code":"LD96W8","category":"Premium","size":4,"points":80,"used":false},{"code":"HZ35B4","category":"Premium","size":4,"points":80,"used":false},{"code":"BP45E8","category":"Premium","size":4,"points":80,"used":false},{"code":"MU58P5","category":"Premium","size":4,"points":80,"used":false},{"code":"CB79D5","category":"Premium","size":4,"points":80,"used":false},{"code":"LK75N6","category":"Premium","size":4,"points":80,"used":false},{"code":"TK72L9","category":"Premium","size":4,"points":80,"used":false},{"code":"RT87R3","category":"Premium","size":4,"points":80,"used":false},{"code":"XJ57T5","category":"Premium","size":4,"points":80,"used":false},{"code":"SQ43A7","category":"Premium","size":10,"points":200,"used":false},{"code":"KE63T7","category":"Premium","size":10,"points":200,"used":false},{"code":"KG95D3","category":"Premium","size":10,"points":200,"used":false},{"code":"BD95U3","category":"Premium","size":10,"points":200,"used":false},{"code":"AW65K5","category":"Premium","size":10,"points":200,"used":false},{"code":"HH55R8","category":"Premium","size":10,"points":200,"used":false},{"code":"ZF57Q5","category":"Premium","size":10,"points":200,"used":false},{"code":"TE83B4","category":"Premium","size":10,"points":200,"used":false},{"code":"HR85Z9","category":"Premium","size":10,"points":200,"used":false},{"code":"MX82G5","category":"Premium","size":10,"points":200,"used":false},{"code":"QP75D4","category":"Premium","size":10,"points":200,"used":false},{"code":"RX25E9","category":"Premium","size":10,"points":200,"used":false},{"code":"UE88L3","category":"Premium","size":10,"points":200,"used":false},{"code":"XQ53Z5","category":"Premium","size":10,"points":200,"used":false},{"code":"WG57E3","category":"Premium","size":10,"points":200,"used":false},{"code":"LY87V9","category":"Premium","size":10,"points":200,"used":false},{"code":"WX79M9","category":"Premium","size":10,"points":200,"used":false},{"code":"TV65G3","category":"Premium","size":10,"points":200,"used":false},{"code":"XS83N2","category":"Premium","size":10,"points":200,"used":false},{"code":"ZM97Y8","category":"Premium","size":10,"points":200,"used":false},{"code":"WQ36H4","category":"Premium","size":20,"points":400,"used":false},{"code":"AW83N6","category":"Premium","size":20,"points":400,"used":false},{"code":"NN26K3","category":"Premium","size":20,"points":400,"used":false},{"code":"RN47V2","category":"Premium","size":20,"points":400,"used":false},{"code":"ZY26E3","category":"Premium","size":20,"points":400,"used":false},{"code":"UR45B7","category":"Premium","size":20,"points":400,"used":false},{"code":"TF84K7","category":"Premium","size":20,"points":400,"used":false},{"code":"TL53G9","category":"Premium","size":20,"points":400,"used":false},{"code":"NY48S5","category":"Premium","size":20,"points":400,"used":false},{"code":"CG38Q5","category":"Premium","size":20,"points":400,"used":false},{"code":"LC53Z9","category":"Premium","size":20,"points":400,"used":false},{"code":"FL39W7","category":"Premium","size":20,"points":400,"used":false},{"code":"CW44E3","category":"Premium","size":20,"points":400,"used":false},{"code":"XP43U6","category":"Premium","size":20,"points":400,"used":false},{"code":"VC58V9","category":"Premium","size":20,"points":400,"used":false},{"code":"JV94K2","category":"Premium","size":20,"points":400,"used":false},{"code":"PU87G2","category":"Premium","size":20,"points":400,"used":false},{"code":"CK73P8","category":"Premium","size":20,"points":400,"used":false},{"code":"XP56B9","category":"Premium","size":20,"points":400,"used":false},{"code":"NV39A6","category":"Premium","size":20,"points":400,"used":false},{"code":"KZ89Y7","category":"Premium","size":20,"points":400,"used":false},{"code":"ET42B9","category":"Premium","size":20,"points":400,"used":false},{"code":"WH46Z9","category":"Premium","size":20,"points":400,"used":false},{"code":"PS56H4","category":"Premium","size":20,"points":400,"used":false},{"code":"QJ63J9","category":"Premium","size":20,"points":400,"used":false},{"code":"ND95X5","category":"Premium","size":20,"points":400,"used":false},{"code":"YH75H8","category":"Premium","size":20,"points":400,"used":false},{"code":"GK87U8","category":"Premium","size":20,"points":400,"used":false},{"code":"DB86D2","category":"Premium","size":20,"points":400,"used":false},{"code":"KU84W4","category":"Premium","size":20,"points":400,"used":false},{"code":"TP59E9","category":"Premium","size":20,"points":400,"used":false},{"code":"PU93K2","category":"Premium","size":20,"points":400,"used":false},{"code":"LR87D5","category":"Premium","size":20,"points":400,"used":false},{"code":"KX53A6","category":"Premium","size":20,"points":400,"used":false},{"code":"FR27Y4","category":"Premium","size":20,"points":400,"used":false},{"code":"WJ47G2","category":"Premium","size":20,"points":400,"used":false},{"code":"RK77S2","category":"Premium","size":20,"points":400,"used":false},{"code":"ZM36N8","category":"Premium","size":20,"points":400,"used":false},{"code":"AJ29B2","category":"Premium","size":20,"points":400,"used":false},{"code":"TX38U9","category":"Premium","size":20,"points":400,"used":false},{"code":"EP74X5","category":"Premium","size":20,"points":400,"used":false},{"code":"MM35Y6","category":"Premium","size":20,"points":400,"used":false},{"code":"ER69V2","category":"Premium","size":20,"points":400,"used":false},{"code":"XE88X5","category":"Premium","size":20,"points":400,"used":false},{"code":"JW78T3","category":"Premium","size":20,"points":400,"used":false},{"code":"KF54C7","category":"Premium","size":20,"points":400,"used":false},{"code":"MP76U6","category":"Premium","size":20,"points":400,"used":false},{"code":"CX83W8","category":"Premium","size":20,"points":400,"used":false},{"code":"DM66X7","category":"Premium","size":20,"points":400,"used":false},{"code":"GA76N9","category":"Premium","size":20,"points":400,"used":false},{"code":"SH69G9","category":"Luxury","size":1,"points":30,"used":false},{"code":"GH94T2","category":"Luxury","size":1,"points":30,"used":false},{"code":"FM64Q5","category":"Luxury","size":1,"points":30,"used":false},{"code":"KW32J8","category":"Luxury","size":1,"points":30,"used":false},{"code":"ZR39S9","category":"Luxury","size":1,"points":30,"used":false},{"code":"NF77N7","category":"Luxury","size":1,"points":30,"used":false},{"code":"LM45M4","category":"Luxury","size":1,"points":30,"used":false},{"code":"EB82A2","category":"Luxury","size":1,"points":30,"used":false},{"code":"PH64M7","category":"Luxury","size":1,"points":30,"used":false},{"code":"SB84S4","category":"Luxury","size":1,"points":30,"used":false},{"code":"VY92V6","category":"Luxury","size":1,"points":30,"used":false},{"code":"VX68Y8","category":"Luxury","size":1,"points":30,"used":false},{"code":"QA32D7","category":"Luxury","size":1,"points":30,"used":false},{"code":"VR66F6","category":"Luxury","size":1,"points":30,"used":false},{"code":"KX82A7","category":"Luxury","size":1,"points":30,"used":false},{"code":"FU59V2","category":"Luxury","size":1,"points":30,"used":false},{"code":"JP69K4","category":"Luxury","size":1,"points":30,"used":false},{"code":"PT47T7","category":"Luxury","size":1,"points":30,"used":false},{"code":"RS83G4","category":"Luxury","size":1,"points":30,"used":false},{"code":"MT25S6","category":"Luxury","size":1,"points":30,"used":false},{"code":"KL59K9","category":"Luxury","size":1,"points":30,"used":false},{"code":"VJ74S6","category":"Luxury","size":1,"points":30,"used":false},{"code":"JQ39Y5","category":"Luxury","size":1,"points":30,"used":false},{"code":"FK59E8","category":"Luxury","size":1,"points":30,"used":false},{"code":"KC98N6","category":"Luxury","size":1,"points":30,"used":false},{"code":"QU46E2","category":"Luxury","size":1,"points":30,"used":false},{"code":"GE95E5","category":"Luxury","size":1,"points":30,"used":false},{"code":"TD32S3","category":"Luxury","size":1,"points":30,"used":false},{"code":"VX22G3","category":"Luxury","size":1,"points":30,"used":false},{"code":"AL63G6","category":"Luxury","size":1,"points":30,"used":false},{"code":"MP68H6","category":"Luxury","size":1,"points":30,"used":false},{"code":"WF55B9","category":"Luxury","size":1,"points":30,"used":false},{"code":"VD38N2","category":"Luxury","size":1,"points":30,"used":false},{"code":"PM99K7","category":"Luxury","size":1,"points":30,"used":false},{"code":"EP37R2","category":"Luxury","size":1,"points":30,"used":false},{"code":"DA36S4","category":"Luxury","size":1,"points":30,"used":false},{"code":"FH56A8","category":"Luxury","size":1,"points":30,"used":false},{"code":"FB62L8","category":"Luxury","size":1,"points":30,"used":false},{"code":"NV34C9","category":"Luxury","size":1,"points":30,"used":false},{"code":"KD22Y9","category":"Luxury","size":1,"points":30,"used":false},{"code":"LJ88P8","category":"Luxury","size":1,"points":30,"used":false},{"code":"VL64F4","category":"Luxury","size":1,"points":30,"used":false},{"code":"HF48C7","category":"Luxury","size":1,"points":30,"used":false},{"code":"CA57N2","category":"Luxury","size":1,"points":30,"used":false},{"code":"CR62Q3","category":"Luxury","size":1,"points":30,"used":false},{"code":"WL46G9","category":"Luxury","size":1,"points":30,"used":false},{"code":"MU44A2","category":"Luxury","size":1,"points":30,"used":false},{"code":"EQ64R3","category":"Luxury","size":1,"points":30,"used":false},{"code":"SB22X7","category":"Luxury","size":1,"points":30,"used":false},{"code":"JU76Q5","category":"Luxury","size":1,"points":30,"used":false},{"code":"GE35J2","category":"Luxury","size":4,"points":120,"used":false},{"code":"FG48W9","category":"Luxury","size":4,"points":120,"used":false},{"code":"RS36J6","category":"Luxury","size":4,"points":120,"used":false},{"code":"YB39E4","category":"Luxury","size":4,"points":120,"used":false},{"code":"JV98E3","category":"Luxury","size":4,"points":120,"used":false},{"code":"MK67D5","category":"Luxury","size":4,"points":120,"used":false},{"code":"ZL43D5","category":"Luxury","size":4,"points":120,"used":false},{"code":"HQ99J2","category":"Luxury","size":4,"points":120,"used":false},{"code":"CK37D8","category":"Luxury","size":4,"points":120,"used":false},{"code":"LF57C3","category":"Luxury","size":4,"points":120,"used":false},{"code":"PT73N4","category":"Luxury","size":4,"points":120,"used":false},{"code":"PM43T5","category":"Luxury","size":4,"points":120,"used":false},{"code":"RS64Y4","category":"Luxury","size":4,"points":120,"used":false},{"code":"KJ24M3","category":"Luxury","size":4,"points":120,"used":false},{"code":"GY78B9","category":"Luxury","size":4,"points":120,"used":false},{"code":"TQ69J9","category":"Luxury","size":4,"points":120,"used":false},{"code":"LX38U8","category":"Luxury","size":4,"points":120,"used":false},{"code":"BA77H8","category":"Luxury","size":4,"points":120,"used":false},{"code":"RV75F7","category":"Luxury","size":4,"points":120,"used":false},{"code":"GM83Q8","category":"Luxury","size":4,"points":120,"used":false},{"code":"BP37Y7","category":"Luxury","size":10,"points":300,"used":false},{"code":"SB34N5","category":"Luxury","size":10,"points":300,"used":false},{"code":"BG22H2","category":"Luxury","size":10,"points":300,"used":false},{"code":"SA22G8","category":"Luxury","size":10,"points":300,"used":false},{"code":"UF46N3","category":"Luxury","size":10,"points":300,"used":false},{"code":"NB29J8","category":"Luxury","size":10,"points":300,"used":false},{"code":"MG98Q5","category":"Luxury","size":10,"points":300,"used":false},{"code":"AR57A8","category":"Luxury","size":10,"points":300,"used":false},{"code":"FZ37K6","category":"Luxury","size":10,"points":300,"used":false},{"code":"FE29E4","category":"Luxury","size":10,"points":300,"used":false},{"code":"AC63C8","category":"Luxury","size":10,"points":300,"used":false},{"code":"KC75B3","category":"Luxury","size":10,"points":300,"used":false},{"code":"VV92A2","category":"Luxury","size":10,"points":300,"used":false},{"code":"MJ46Y3","category":"Luxury","size":10,"points":300,"used":false},{"code":"LW98U9","category":"Luxury","size":10,"points":300,"used":false},{"code":"KG24X2","category":"Luxury","size":10,"points":300,"used":false},{"code":"NJ55G7","category":"Luxury","size":10,"points":300,"used":false},{"code":"RK79N5","category":"Luxury","size":10,"points":300,"used":false},{"code":"UW66C9","category":"Luxury","size":10,"points":300,"used":false},{"code":"YL25P9","category":"Luxury","size":10,"points":300,"used":false},{"code":"UP34C4","category":"Luxury","size":20,"points":600,"used":false},{"code":"AY96P8","category":"Luxury","size":20,"points":600,"used":false},{"code":"HX28Z3","category":"Luxury","size":20,"points":600,"used":false},{"code":"TP56X6","category":"Luxury","size":20,"points":600,"used":false},{"code":"RY52G5","category":"Luxury","size":20,"points":600,"used":false},{"code":"PQ25B7","category":"Luxury","size":20,"points":600,"used":false},{"code":"BJ96J7","category":"Luxury","size":20,"points":600,"used":false},{"code":"KV49R2","category":"Luxury","size":20,"points":600,"used":false},{"code":"AR87S9","category":"Luxury","size":20,"points":600,"used":false},{"code":"CK73L2","category":"Luxury","size":20,"points":600,"used":false},{"code":"YZ55Q8","category":"Luxury","size":20,"points":600,"used":false},{"code":"CR86M7","category":"Luxury","size":20,"points":600,"used":false},{"code":"CE48Q3","category":"Luxury","size":20,"points":600,"used":false},{"code":"SS58L4","category":"Luxury","size":20,"points":600,"used":false},{"code":"ZX22D8","category":"Luxury","size":20,"points":600,"used":false},{"code":"GG87F8","category":"Luxury","size":20,"points":600,"used":false},{"code":"SE25A9","category":"Luxury","size":20,"points":600,"used":false},{"code":"CU44Q3","category":"Luxury","size":20,"points":600,"used":false},{"code":"HU76Q8","category":"Luxury","size":20,"points":600,"used":false},{"code":"DK98W5","category":"Luxury","size":20,"points":600,"used":false},{"code":"TK36E6","category":"Luxury","size":20,"points":600,"used":false},{"code":"GK35K2","category":"Luxury","size":20,"points":600,"used":false},{"code":"QF42E9","category":"Luxury","size":20,"points":600,"used":false},{"code":"BK82R8","category":"Luxury","size":20,"points":600,"used":false},{"code":"LY75A4","category":"Luxury","size":20,"points":600,"used":false},{"code":"EV45P4","category":"Luxury","size":20,"points":600,"used":false},{"code":"YF38Q3","category":"Luxury","size":20,"points":600,"used":false},{"code":"WS24L3","category":"Luxury","size":20,"points":600,"used":false},{"code":"AE74E5","category":"Luxury","size":20,"points":600,"used":false},{"code":"GU96Q4","category":"Luxury","size":20,"points":600,"used":false},{"code":"TT46K4","category":"Luxury","size":20,"points":600,"used":false},{"code":"MR27X5","category":"Luxury","size":20,"points":600,"used":false},{"code":"VQ92G6","category":"Luxury","size":20,"points":600,"used":false},{"code":"WF33Y4","category":"Luxury","size":20,"points":600,"used":false},{"code":"NA52R2","category":"Luxury","size":20,"points":600,"used":false},{"code":"UM49W7","category":"Luxury","size":20,"points":600,"used":false},{"code":"NZ24M6","category":"Luxury","size":20,"points":600,"used":false},{"code":"JF68X4","category":"Luxury","size":20,"points":600,"used":false},{"code":"WM64X4","category":"Luxury","size":20,"points":600,"used":false},{"code":"NX23R8","category":"Luxury","size":20,"points":600,"used":false},{"code":"CM74F8","category":"Luxury","size":20,"points":600,"used":false},{"code":"PY27G9","category":"Luxury","size":20,"points":600,"used":false},{"code":"ST59S3","category":"Luxury","size":20,"points":600,"used":false},{"code":"BL79P9","category":"Luxury","size":20,"points":600,"used":false},{"code":"JP38X6","category":"Luxury","size":20,"points":600,"used":false},{"code":"PF24N5","category":"Luxury","size":20,"points":600,"used":false},{"code":"XH88D3","category":"Luxury","size":20,"points":600,"used":false},{"code":"BW74L7","category":"Luxury","size":20,"points":600,"used":false},{"code":"BV83G5","category":"Luxury","size":20,"points":600,"used":false},{"code":"KG26N3","category":"Luxury","size":20,"points":600,"used":false}];
+const KEY='gouli_painters_rewards_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!db){db={painters:[],codes:[],gifts:[{id:'g1',name:'T-Shirt',points:1000,desc:''},{id:'g2',name:'Iron Box',points:2000,desc:''},{id:'g3',name:'Cooler',points:4000,desc:''}],history:[]};save()}
+if(db.codes.length===0){db.codes=PRESET_CODES.map(c=>({...c}));save()}
+// Demo painter account requested by the shop owner.
+const starterMobile = "9741988215";
+const starterPassword = "Rajesh@12$34";
+if (!db.painters.some(p => p.mobile === starterMobile)) {
+  db.painters.push({name:"Rajesh", mobile:starterMobile, password:starterPassword, points:0});
+  save();
 }
-function readDB(){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE,'readonly');
-    const req=tx.objectStore(STORE).get(RECORD_KEY);
-    req.onsuccess=()=>resolve(Array.isArray(req.result)?req.result:[]);
-    req.onerror=()=>reject(req.error);
-  });
-}
-function writeDB(data){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE,'readwrite');
-    tx.objectStore(STORE).put(data,RECORD_KEY);
-    tx.oncomplete=()=>resolve(true);
-    tx.onerror=()=>reject(tx.error||new Error('ಡೇಟಾ ಉಳಿಸಲಾಗಲಿಲ್ಲ'));
-    tx.onabort=()=>reject(tx.error||new Error('ಡೇಟಾ ಉಳಿಸುವಿಕೆ ರದ್ದಾಗಿದೆ'));
-  });
-}
-async function initialiseStorage(){
-  db=await openDB();
-  const saved=await readDB();
-  if(saved.length){items=saved;return;}
-  // One-time migration: copy the old localStorage catalogue into IndexedDB.
-  const legacy=localStorage.getItem(LEGACY_KEY);
-  if(legacy){
-    let old;
-    try{old=JSON.parse(legacy);}catch(e){throw new Error('ಹಳೆಯ ಡೇಟಾವನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ. Backup ಫೈಲ್ ಸುರಕ್ಷಿತವಾಗಿರಲಿ.');}
-    if(Array.isArray(old)&&old.length){
-      await writeDB(old);
-      items=old;
-      // Remove the old copy only after IndexedDB confirms the migration.
-      localStorage.removeItem(LEGACY_KEY);
-      return;
-    }
-  }
-  items=[];
-}
-async function save(){
-  try{await writeDB(items);return true;}
-  catch(e){alert('ಡೇಟಾ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮೊಬೈಲ್‌ನಲ್ಲಿ ಖಾಲಿ ಜಾಗ ಪರಿಶೀಲಿಸಿ. ದಯವಿಟ್ಟು Backup ಫೈಲ್ ಅಳಿಸಬೇಡಿ.');return false;}
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderCats(){
-  $('categories').innerHTML=cats.map(c=>`<button class="cat ${selected===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-  $('categories').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render();});
-}
-function render(){
-  renderCats();
-  const q=$('search').value.trim().toLowerCase();
-  const filtered=items.filter(p=>(selected==='ಎಲ್ಲಾ'||p.category===selected)&&(`${p.name} ${p.packing} ${p.category}`.toLowerCase().includes(q)));
-  $('listTitle').textContent=selected==='ಎಲ್ಲಾ'?'ಎಲ್ಲಾ ವಸ್ತುಗಳು':selected;
-  $('count').textContent=filtered.length+' ವಸ್ತುಗಳು';
-  $('products').innerHTML=filtered.length?filtered.map(p=>`<article class="product">
-    <div class="photo">${p.photo?`<img src="${p.photo}" alt="">`:'ಫೋಟೋ ಇಲ್ಲ'}</div>
-    <div class="info"><div class="name">${esc(p.name)}</div><div class="packing">${esc(p.packing)}</div><div class="price">₹${Number(p.price).toLocaleString('en-IN',{maximumFractionDigits:2})}</div></div>
-  </article>`).join(''):'<div class="empty">ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ವಸ್ತು ಸಿಗಲಿಲ್ಲ.</div>';
-  renderAdminList();
-}
-function resetForm(){editing=null;imageData='';$('productForm').reset();$('saveBtn').textContent='ಸರಕು ಸೇರಿಸಿ';$('cancelEdit').classList.add('hidden');}
-function renderAdminList(){
-  if($('admin').classList.contains('hidden'))return;
-  $('adminList').innerHTML=items.length?items.map(p=>`<div class="admin-row">
-    ${p.photo?`<img src="${p.photo}" alt="">`:'<div style="width:48px;height:48px;background:#eef2ef;border-radius:8px"></div>'}
-    <div class="grow"><b>${esc(p.name)}</b><small>${esc(p.packing)} · ₹${esc(p.price)} · ${esc(p.category)}</small></div>
-    <button class="btn secondary" data-edit="${esc(p.id)}">Edit</button><button class="btn danger" data-del="${esc(p.id)}">Delete</button></div>`).join(''):'<p class="hint">ಇನ್ನೂ ಯಾವುದೇ ಸರಕು ಸೇರಿಸಿಲ್ಲ.</p>';
-  $('adminList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
-    const p=items.find(x=>x.id===b.dataset.edit);if(!p)return;
-    editing=p.id;imageData=p.photo||'';$('pname').value=p.name;$('packing').value=p.packing;$('price').value=p.price;$('category').value=p.category;
-    $('saveBtn').textContent='ಬದಲಾವಣೆ ಉಳಿಸಿ';$('cancelEdit').classList.remove('hidden');$('admin').scrollIntoView({behavior:'smooth'});
-  });
-  $('adminList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
-    if(confirm('ಈ ಸರಕನ್ನು ಅಳಿಸಬೇಕೇ?')){const old=items;items=items.filter(x=>x.id!==b.dataset.del);if(await save())render();else items=old;}
-  });
-}
-$('search').addEventListener('input',render);
-$('photo').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  if(!f.type.startsWith('image/')){alert('ದಯವಿಟ್ಟು ಫೋಟೋ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.');e.target.value='';return;}
-  if(f.size>8*1024*1024){alert('8MB ಒಳಗಿನ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.');e.target.value='';return;}
-  const r=new FileReader();r.onload=()=>{imageData=r.result;};r.onerror=()=>alert('ಫೋಟೋ ಓದಲು ಆಗಲಿಲ್ಲ.');r.readAsDataURL(f);
-});
-$('productForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const name=$('pname').value.trim(),packing=$('packing').value.trim(),price=$('price').value,category=$('category').value;
-  if(!name||!packing||price==='')return;
-  const old=items, existing=items.find(x=>x.id===editing);
-  const p={id:editing||( 'p'+Date.now()+Math.random().toString(16).slice(2)),name,packing,price:Number(price),category,photo:imageData||(existing?existing.photo:'')};
-  if(editing)items=items.map(x=>x.id===editing?p:x);else items.unshift(p);
-  if(await save()){resetForm();render();alert('ಸರಕು ಉಳಿಸಲಾಗಿದೆ.');}else{items=old;}
-});
-$('cancelEdit').onclick=resetForm;
-let taps=0,tapTimer;
-$('brandTap').addEventListener('click',()=>{
-  taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1800);
-  if(taps>=5){taps=0;const pin=prompt('Admin PIN ನಮೂದಿಸಿ');if(pin==='2580'){$('admin').classList.remove('hidden');renderAdminList();$('admin').scrollIntoView({behavior:'smooth'});}else if(pin!==null)alert('ತಪ್ಪಾದ PIN');}
-});
-$('closeAdmin').onclick=()=>{$('admin').classList.add('hidden');resetForm();};
-$('exportBtn').onclick=()=>{
-  const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
-  const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='gouli-paints-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-$('importBtn').onclick=()=>$('backupFile').click();
-$('backupFile').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=async()=>{
-    try{
-      const data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();
-      if(confirm('ಈ Backup ಡೇಟಾವನ್ನು ಈಗಿರುವ ಸರಕುಗಳ ಬದಲಿಗೆ ಹಾಕಬೇಕೇ?')){
-        const old=items;items=data;
-        if(await save()){render();alert('Backup ಮರಳಿ ಹಾಕಲಾಗಿದೆ.');}else items=old;
-      }
-    }catch(err){alert('ಸರಿಯಾದ Backup ಫೈಲ್ ಅಲ್ಲ.');}
-  };
-  r.readAsText(f);e.target.value='';
-};
-(async()=>{
-  try{await initialiseStorage();render();}
-  catch(err){console.error(err);alert('ಡೇಟಾ ಸಂಗ್ರಹ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ Backup ಫೈಲ್ ಸುರಕ್ಷಿತವಾಗಿಡಿ ಮತ್ತು ಸಹಾಯಕ್ಕಾಗಿ ಸಂಪರ್ಕಿಸಿ.');}
-})();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('SW registration failed',err)));
-}
-})();
-</script>
-</body>
-</html>
+let current=null, taps=0;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function show(id){['home','painter','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+document.getElementById('brand').addEventListener('click',()=>{taps++;if(taps>=5){taps=0;let p=prompt('Admin Password');if(p==='2580'){show('admin');renderAdmin()}else if(p!==null)alert('Wrong password')}})
+function login(){let m=document.getElementById('loginMobile').value.trim(),p=document.getElementById('loginPass').value;
+let u=db.painters.find(x=>x.mobile===m&&x.password===p);if(!u){alert('Incorrect mobile number or password.');return}current=u.mobile;show('painter');renderPainter()}
+function logout(){current=null;show('home')}
+function addPainter(){let name=newName.value.trim(),mobile=newMobile.value.trim(),password=newPassword.value.trim();if(!name||!mobile||!password){alert('Please fill in all fields.');return}if(db.painters.some(x=>x.mobile===mobile)){alert('This mobile number already exists.');return}db.painters.push({name,mobile,password,points:0});save();newName.value=newMobile.value=newPassword.value='';renderAdmin()}
+function pointsFor(c){return ({Economy:5,Mid:10,Premium:20,Luxury:30}[c.category]||0)*(c.size/1)}
+function redeemCode(){let code=redeemCodeInput(),c=db.codes.find(x=>x.code===code);if(!c){alert('Code not found.');return}if(c.used){alert('This code has already been used.');return}let u=db.painters.find(x=>x.mobile===current);c.used=true;c.usedBy=current;c.usedAt=new Date().toISOString();let pts=pointsFor(c);u.points+=pts;db.history.unshift({mobile:current,code,points:pts,category:c.category,size:c.size,at:c.usedAt});save();renderPainter();alert(pts+' Points added successfully.')}
+function redeemCodeInput(){return document.getElementById('redeemCode').value.trim().toUpperCase()}
+function renderPainter(){let u=db.painters.find(x=>x.mobile===current);welcome.textContent='Welcome, '+u.name;myPoints.textContent=u.points;painterGifts.innerHTML=db.gifts.map(g=>`<div class="item"><div><b>${esc(g.name)}</b><div class="muted">${g.points} Points</div></div><button class="small" onclick="requestGift('${g.id}')">Redeem</button></div>`).join('')||'No gifts available.';myHistory.innerHTML=db.history.filter(h=>h.mobile===current).map(h=>`<div class="item"><div><b>${esc(h.code)}</b><div class="muted">${h.category} · ${h.size}L</div></div><b>+${h.points}</b></div>`).join('')||'<p class="muted">No scan history yet.</p>'}
+function requestGift(id){let g=db.gifts.find(x=>x.id===id),u=db.painters.find(x=>x.mobile===current);if(u.points<g.points){alert('You do not have enough points for this gift.');return}if(!confirm(g.name+' Redeem this gift for '+g.points+' points?'))return;u.points-=g.points;db.history.unshift({mobile:current,code:'GIFT: '+g.name,points:-g.points,category:'Gift Redeem',size:0,at:new Date().toISOString()});save();renderPainter();alert('Gift redemption request recorded. Please contact the Admin.')}
+function adminTab(t,b){document.querySelectorAll('#admin .tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['painters','codes','gifts','history'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));renderAdmin()}
+function renderAdmin(){statPainters.textContent=db.painters.length;statCodes.textContent=db.codes.length;statUsed.textContent=db.codes.filter(x=>x.used).length;statGifts.textContent=db.gifts.length;
+paintersList.innerHTML=db.painters.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.mobile)} · ${p.points} pts</div></div><button class="danger small" onclick="deletePainter('${p.mobile}')">Delete</button></div>`).join('')||'<p class="muted">No painter accounts yet.</p>';
+giftsList.innerHTML=db.gifts.map(g=>`<div class="item"><div><b>${esc(g.name)}</b><div class="muted">${g.points} points</div></div><div><button class="secondary small" onclick="editGift('${g.id}')">Edit</button> <button class="danger small" onclick="deleteGift('${g.id}')">Delete</button></div></div>`).join('')||'No gifts available.';
+codesSummary.innerHTML=`<b>${db.codes.length} codes</b> · ${db.codes.filter(x=>x.used).length} used<br>`+['Economy','Mid','Premium','Luxury'].map(c=>`<div class="item">${c}<b>${db.codes.filter(x=>x.category===c).length}</b></div>`).join('');
+allHistory.innerHTML=db.history.map(h=>`<div class="item"><div><b>${esc(h.mobile)} · ${esc(h.code)}</b><div class="muted">${h.category} · ${new Date(h.at).toLocaleString()}</div></div><b>${h.points>0?'+':''}${h.points}</b></div>`).join('')||'<p class="muted">No history available.</p>'}
+function deletePainter(m){if(!confirm('Delete this painter account?'))return;db.painters=db.painters.filter(x=>x.mobile!==m);save();renderAdmin()}
+function saveGift(){let id=giftEditId.value,name=giftName.value.trim(),points=Number(giftPoints.value),desc=giftDesc.value.trim();if(!name||points<1){alert('Please enter a valid gift name and points.');return}if(id){Object.assign(db.gifts.find(x=>x.id===id),{name,points,desc})}else db.gifts.push({id:'g'+Date.now(),name,points,desc});save();clearGiftForm();renderAdmin()}
+function editGift(id){let g=db.gifts.find(x=>x.id===id);giftEditId.value=id;giftName.value=g.name;giftPoints.value=g.points;giftDesc.value=g.desc||'';giftFormTitle.textContent='Edit Gift';}
+function deleteGift(id){if(!confirm('Delete this gift?'))return;db.gifts=db.gifts.filter(x=>x.id!==id);save();renderAdmin()}
+function clearGiftForm(){giftEditId.value='';giftName.value='';giftPoints.value='';giftDesc.value='';giftFormTitle.textContent='Add Gift'}
+function generateCodes(){alert('The 560 sticker codes are already included. Open the Codes tab to view or download them.')}
+function downloadCodes(){if(!db.codes.length){alert('Please generate the codes first.');return}let rows=['Code,Category,Size_L,Points,Used',...db.codes.map(c=>[c.code,c.category,c.size,pointsFor(c),c.used].join(','))];let blob=new Blob([rows.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gouli-paints-sticker-codes.csv';a.click();URL.revokeObjectURL(a.href)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
